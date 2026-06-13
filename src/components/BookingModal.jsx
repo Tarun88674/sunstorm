@@ -26,9 +26,9 @@ export default function BookingModal({ tier, onClose }) {
         {!success ? (
           <>
             <div style={{ marginBottom: '2rem' }}>
-              <div className="modal-chip">Block {tier.block} — {tier.tier}</div>
+              <div className="modal-chip">{tier.tier} TICKET</div>
               <div className="modal-title">Complete Your Booking</div>
-              <div className="modal-sub">SUNSTORM · ₹{fmt(tier.price)} per person</div>
+              <div className="modal-sub">SUNSTORM · ₹{fmt(tier.price)} per {tier.tier === 'COUPLE' ? 'couple' : 'person'}</div>
             </div>
             <form onSubmit={handleSubmit}>
               <div className="form-row">
@@ -55,8 +55,8 @@ export default function BookingModal({ tier, onClose }) {
               </div>
               <div className="form-row">
                 <div className="fg">
-                  <label>Block</label>
-                  <input type="text" value={`Block ${tier.block}`} readOnly />
+                  <label>Ticket Type</label>
+                  <input type="text" value={`${tier.tier}`} readOnly style={{ color: 'var(--gold)' }} />
                 </div>
                 <div className="fg">
                   <label>Quantity</label>

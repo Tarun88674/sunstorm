@@ -1,19 +1,15 @@
 const TIERS = [
   {
-    block: 'D', tier: 'General Entry', price: 499,
-    features: ['General standing zone','Full audio experience','Access to food court','Event wristband','Standard entry pass'],
+    tier: 'GENERAL', price: 1000,
+    features: ['General standing zone','Full audio experience','Access to food court','Event wristband'],
   },
   {
-    block: 'C', tier: 'Premium Entry', price: 999,
-    features: ['Elevated zone access','Better stage visibility','Priority food court','Premium wristband','1 complimentary drink'],
+    tier: 'COUPLE', price: 1800, best: true,
+    features: ['Couple entry (2 pax)','Elevated zone access','Better stage visibility','Priority food court'],
   },
   {
-    block: 'B', tier: 'VIP Access', price: 1499, best: true,
-    features: ['VIP lounge access','Front section priority','2 complimentary drinks','Exclusive merch kit','Meet & greet (lucky draw)','VIP gold wristband'],
-  },
-  {
-    block: 'A', tier: 'Platinum Elite', price: 2499,
-    features: ['Front-row exclusive area','Private lounge & bar','Unlimited drinks','Full merch package','Guaranteed meet & greet','Backstage pass','Platinum wristband + lanyard'],
+    tier: 'VIP', price: 1500,
+    features: ['VIP lounge access','Front section priority','Complimentary drinks','Exclusive merch kit'],
   },
 ];
 
@@ -27,22 +23,21 @@ export default function Tickets({ onBook }) {
       <div className="tickets-grid">
         {TIERS.map(tier => (
           <div
-            key={tier.block}
+            key={tier.tier}
             className={`t-card${tier.best ? ' best' : ''}`}
             onClick={() => onBook(tier)}
           >
             {tier.best && <div className="t-badge">Most Popular</div>}
-            <div className="t-block">{tier.block}</div>
-            <div className="t-tier">{tier.tier}</div>
-            <div className="t-price-wrap">
+            <div className="t-block">{tier.tier}</div>
+            <div className="t-price-wrap" style={{ marginTop: '1rem' }}>
               <span className="t-price"><sup>₹</sup>{tier.price.toLocaleString('en-IN')}</span>
             </div>
-            <div className="t-ppp">per person</div>
+            <div className="t-ppp">per {tier.tier === 'COUPLE' ? 'couple' : 'person'}</div>
             <div className="t-div" />
             <ul className="t-feats">
               {tier.features.map(f => <li key={f}>{f}</li>)}
             </ul>
-            <button className="t-btn">Book Block {tier.block}</button>
+            <button className="t-btn">Book {tier.tier}</button>
           </div>
         ))}
       </div>

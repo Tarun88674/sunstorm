@@ -7,15 +7,17 @@ import Lineup       from './components/Lineup';
 import Tickets      from './components/Tickets';
 import BookingModal from './components/BookingModal';
 import Footer       from './components/Footer';
+import TermsModal   from './components/TermsModal';
 
 export default function App() {
   const [activeTier, setActiveTier] = useState(null);
+  const [isTermsOpen, setIsTermsOpen] = useState(false);
 
   const openModal  = tier => setActiveTier(tier);
   const closeModal = ()   => setActiveTier(null);
 
   // Default VIP tier when "Buy Now" is clicked without a specific tier
-  const defaultTier = { block:'B', tier:'VIP Access', price:1499 };
+  const defaultTier = { tier:'VIP', price:1500 };
 
   return (
     <>
@@ -25,8 +27,9 @@ export default function App() {
       <About />
       <Lineup />
       <Tickets onBook={openModal} />
-      <Footer />
+      <Footer onOpenTerms={() => setIsTermsOpen(true)} />
       <BookingModal tier={activeTier} onClose={closeModal} />
+      <TermsModal isOpen={isTermsOpen} onClose={() => setIsTermsOpen(false)} />
     </>
   );
 }
