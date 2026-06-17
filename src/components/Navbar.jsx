@@ -27,7 +27,7 @@ export default function Navbar({ onBuyClick }) {
         </div>
 
         {/* Text Container */}
-        <div style={{ width: '160px', height: '45px', position: 'relative', display: 'flex', justifyContent: 'center', alignItems: 'center', cursor: 'pointer' }}>
+        <div className="nav-logo-text" style={{ width: '160px', height: '45px', position: 'relative', display: 'flex', justifyContent: 'center', alignItems: 'center', cursor: 'pointer' }}>
           <img src={logoText} alt="Sunstorm Text" style={{ position: 'absolute', height: '160px', transform: 'rotate(90deg)', filter: 'drop-shadow(0 0 8px rgba(255,215,0,0.3))' }} />
         </div>
 

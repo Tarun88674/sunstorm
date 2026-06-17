@@ -6,12 +6,12 @@ export default function Hero({ onTicketClick }) {
   return (
     <section className="hero" id="hero">
       <div className="hero-eyebrow">The Ultimate DJ Experience</div>
-      <img src={logoImg} alt="Sunstorm" style={{ width: '100%', maxWidth: '900px', maxHeight: '60vh', objectFit: 'contain', marginBottom: '0.5rem', filter: 'drop-shadow(0 0 50px rgba(255,215,0,0.35))', animation: 'heroIn 1.2s ease-out both' }} />
-      <p className="hero-sub"><b>lights</b>.<b>beats</b>.<b>memories</b></p>
+      <img src={logoImg} alt="Sunstorm" style={{ width: '100%', maxWidth: '900px', maxHeight: 'var(--hero-logo-max-height, 60vh)', objectFit: 'contain', marginBottom: '0.5rem', filter: 'drop-shadow(0 0 50px rgba(255,215,0,0.35))', animation: 'heroIn 1.2s ease-out both' }} />
+      <p className="hero-sub"><b>Lights</b>.<b>Beats</b>.<b>Memories</b></p>
 
       <div className="hero-meta">
         <div className="meta-item">
-          <span className="meta-val" style={{ fontSize: '1.1rem' }}>27/06/26</span>
+          <span className="meta-val" style={{ fontSize: '1.1rem' }}>27/6/2026, 6:00 PM</span>
           <span className="meta-lbl">Date</span>
         </div>
         <div className="meta-item">
@@ -30,7 +30,6 @@ export default function Hero({ onTicketClick }) {
 
       <div className="hero-btns">
         <button className="btn-primary" onClick={onTicketClick}>Get Your Tickets →</button>
-        <button className="btn-outline" onClick={() => scrollTo('about')}>Learn More</button>
       </div>
 
       <div className="scroll-hint">

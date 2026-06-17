@@ -1,12 +1,25 @@
+import { useState, useEffect } from 'react';
 
 const stats = [
   { n: '4', l: 'Live DJ Sets' },
   { n: '8h+', l: 'Non-Stop Music' },
   { n: '360°', l: 'Light & Sound' },
-  { n: '4', l: 'Ticket Tiers' },
+  { n: '3', l: 'Ticket Tiers' },
 ];
 
 export default function About() {
+  const [loadVideo, setLoadVideo] = useState(false);
+
+  useEffect(() => {
+    const handleLoad = () => setLoadVideo(true);
+    if (document.readyState === 'complete') {
+      setLoadVideo(true);
+    } else {
+      window.addEventListener('load', handleLoad);
+      return () => window.removeEventListener('load', handleLoad);
+    }
+  }, []);
+
   return (
     <section className="about" id="about">
       <div className="about-inner">
@@ -29,14 +42,18 @@ export default function About() {
           </div>
         </div>
         <div className="about-visual">
-          <video
-            src="/video/laserface.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-          />
+          {loadVideo ? (
+            <video
+              src="/video/laserface.mp4"
+              autoPlay
+              loop
+              muted
+              playsInline
+              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+            />
+          ) : (
+            <div style={{ width: '100%', height: '100%', background: 'rgba(2,8,24,0.4)', backdropFilter: 'blur(5px)' }} />
+          )}
           <div className="about-visual-label">Laserface · Live 3D Experience</div>
         </div>
       </div>

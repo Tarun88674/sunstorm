@@ -11,9 +11,9 @@ function DJCanvas() {
     let animId;
 
     try {
-      const djH = 540;
       const rect = wrap.getBoundingClientRect();
       const djW = rect.width || wrap.offsetWidth || window.innerWidth;
+      const djH = wrap.clientHeight || wrap.offsetHeight || 540;
 
       const dR = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
       dR.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -220,9 +220,11 @@ function DJCanvas() {
       window.addEventListener('touchmove', onTouchMove, { passive: true });
 
       const onResize = () => {
-        const w = wrap.getBoundingClientRect().width || wrap.offsetWidth || window.innerWidth;
-        dR.setSize(w, djH);
-        dCam.aspect = w / djH;
+        const rect2 = wrap.getBoundingClientRect();
+        const w = rect2.width || wrap.offsetWidth || window.innerWidth;
+        const h = wrap.clientHeight || wrap.offsetHeight || 540;
+        dR.setSize(w, h);
+        dCam.aspect = w / h;
         dCam.updateProjectionMatrix();
       };
       window.addEventListener('resize', onResize);

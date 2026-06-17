@@ -15,7 +15,7 @@ export default function Footer({ onOpenTerms }) {
       <div className="footer-logo">
         <img src={logoImg} alt="Sunstorm Logo" style={{ width: '100%', maxWidth: '250px', filter: 'drop-shadow(0 0 30px rgba(255,215,0,0.25))' }} />
       </div>
-      <div className="footer-sub">lights.beats.memories</div>
+      <div className="footer-sub">Lights.Beats.Memories</div>
       
       <div style={{ marginBottom: '3rem', textAlign: 'center' }}>
         <h4 style={{ fontSize: '0.8rem', letterSpacing: '4px', color: 'var(--gold)', textTransform: 'uppercase', marginBottom: '1.5rem' }}>Organized By</h4>

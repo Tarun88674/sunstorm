@@ -1,27 +1,34 @@
 const TIERS = [
   {
-    tier: 'GENERAL', price: 1000,
-    features: ['General standing zone','Full audio experience','Access to food court','Event wristband'],
+    tier: 'General',
+    price: 1000,
+    id: '6a2e7b310c17273d5685f0b3',
+    features: ['General/Stag Area', 'Full Audio & Video Experience', 'Stag Wristband', 'Welcome Drink'],
   },
   {
-    tier: 'COUPLE', price: 1800, best: true,
-    features: ['Couple entry (2 pax)','Elevated zone access','Better stage visibility','Priority food court'],
+    tier: 'Couple',
+    price: 1800,
+    id: '6a2e7b320c17273d5685f0b4',
+    best: true,
+    features: ['Couple Entry (for Male & Female)', 'Elevated Zone Access', 'Exclusive Couple Experience', 'Exclusive 10% Discount on Tickets', 'Welcome Drink'],
   },
   {
-    tier: 'VIP', price: 1500,
-    features: ['VIP lounge access','Front section priority','Complimentary drinks','Exclusive merch kit'],
+    tier: 'VIP',
+    price: 1500,
+    id: '6a2e7b320c17273d5685f0b5',
+    features: ['VIP Lounge Access', 'Premium Front Row/Viewing Area', 'Priority Entry', 'Premium Concert Experience', 'VIP Wristband', 'Welcome Drink'],
   },
 ];
 
-export default function Tickets({ onBook }) {
+export default function Tickets({ tiers = TIERS, onBook }) {
   return (
     <section className="tickets" id="tickets">
       <p className="section-tag">⚡ Choose Your Experience</p>
       <h2 className="section-title">Get Your <span className="gold">Tickets</span></h2>
-      <p className="tickets-subtitle">Four tiers. One night. Zero regrets. Pick your block and secure your spot now.</p>
+      <p className="tickets-subtitle">Three tiers. One night. Zero regrets. Pick your ticket and secure your spot now.</p>
 
       <div className="tickets-grid">
-        {TIERS.map(tier => (
+        {tiers.map(tier => (
           <div
             key={tier.tier}
             className={`t-card${tier.best ? ' best' : ''}`}
@@ -32,7 +39,7 @@ export default function Tickets({ onBook }) {
             <div className="t-price-wrap" style={{ marginTop: '1rem' }}>
               <span className="t-price"><sup>₹</sup>{tier.price.toLocaleString('en-IN')}</span>
             </div>
-            <div className="t-ppp">per {tier.tier === 'COUPLE' ? 'couple' : 'person'}</div>
+            <div className="t-ppp">per ticket</div>
             <div className="t-div" />
             <ul className="t-feats">
               {tier.features.map(f => <li key={f}>{f}</li>)}
